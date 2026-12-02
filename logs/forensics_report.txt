@@ -1,0 +1,18 @@
+Sensor daemon forensics
+
+Command: ./bin/sensor_daemon data/raw/daemon_burst.csv
+Virtual memory limit: 16384 KB (ulimit -v)
+Observed exit code: 0
+Observed stderr: empty
+Output file: data/raw/daemon_burst.csv
+Output line count: 200
+
+A sampled /proc status reported VmPeak and VmSize of 13528 KB
+and VmRSS of 12836 KB. The sampled open file descriptor numbers
+were 0, 1, 2, and 3. The detailed samples are in
+logs/forensics_samples.txt.
+
+The source code returns 137 if malloc fails. In this run, it
+completed with exit code 0, so malloc did not fail. The sampled
+virtual memory stayed below the 16384 KB limit. The handout's
+expected memory-failure result was not reproduced in this run.
